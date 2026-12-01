@@ -14,7 +14,7 @@ defmodule PhoenixKitDb.LiveCase do
         use PhoenixKitDb.LiveCase
 
         test "renders the index page", %{conn: conn} do
-          {:ok, _view, html} = live(conn, "/en/admin/db")
+          {:ok, _view, html} = live(conn, "/admin/db")
           assert html =~ "Filter by schema or table name"
         end
       end
@@ -77,7 +77,7 @@ defmodule PhoenixKitDb.LiveCase do
   ## Example
 
       conn = put_test_scope(conn, fake_scope(permissions: ["db"]))
-      {:ok, _view, html} = live(conn, "/en/admin/db")
+      {:ok, _view, html} = live(conn, "/admin/db")
   """
   def fake_scope(opts \\ []) do
     user_uuid = Keyword.get(opts, :user_uuid, Ecto.UUID.generate())
@@ -118,7 +118,7 @@ defmodule PhoenixKitDb.LiveCase do
   ## Example
 
       conn = put_test_scope(conn, fake_scope())
-      {:ok, view, _} = live(conn, "/en/admin/db")
+      {:ok, view, _} = live(conn, "/admin/db")
   """
   def put_test_scope(conn, scope) do
     Plug.Test.init_test_session(conn, %{"phoenix_kit_test_scope" => scope})

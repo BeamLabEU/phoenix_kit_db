@@ -397,15 +397,18 @@ without which every `RepoHelper` call crashes.
 
 `test/test_helper.exs`:
 
-- checks for the DB with `psql -lqt` (falls through to a connect attempt when
-  `psql` is missing), then starts `PhoenixKitDb.Test.Repo`, builds the schema
+- checks for the DB with one classified connection attempt
+  (`PhoenixKit.TestSupport.PostgresPreflight.check/1`, using the repo's own
+  credentials and transport — the old `psql -lqt` listing ran as the shell's
+  user over a unix socket and said nothing about the configured role), then
+  starts `PhoenixKitDb.Test.Repo`, builds the schema
   with `PhoenixKit.Migration.ensure_current(PhoenixKitDb.Test.Repo, log: false)`
   and puts the sandbox in `:manual` mode;
 - excludes `:integration` when the DB is unavailable;
 - starts `PhoenixKit.PubSub.Manager` and `PhoenixKit.ModuleRegistry`;
 - pins `:persistent_term.put({PhoenixKit.Config, :url_prefix}, "/")` so
-  `Paths.*` produce paths the test router matches (admin paths always get the
-  default `en` locale, so the router scope is `/en/admin/db`);
+  `Paths.*` produce paths the test router matches (the admin path is not
+  localized here, so the router scope is `/admin/db`);
 - starts `PhoenixKitDb.Test.Endpoint` only when the DB is available.
 
 Three levels:
@@ -433,7 +436,7 @@ Support modules (`test/support/`):
 - `test_repo.ex`: `PhoenixKitDb.Test.Repo`.
 - `test_endpoint.ex`: minimal `Phoenix.Endpoint`, `server: false`.
 - `test_router.ex`: routes matching `PhoenixKitDb.Paths.*` under
-  `/en/admin/db`, in a `live_session` with the `:assign_scope` hook.
+  `/admin/db`, in a `live_session` with the `:assign_scope` hook.
 - `test_layouts.ex`: root + app layouts; `app/1` renders flashes as
   `#flash-info` / `#flash-error` / `#flash-warning` so tests can assert flash
   content.
