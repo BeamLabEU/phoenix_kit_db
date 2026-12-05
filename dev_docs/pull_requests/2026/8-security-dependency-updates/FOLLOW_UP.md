@@ -9,3 +9,14 @@
 Gate after the fixes: `mix precommit` clean (compile --warnings-as-errors,
 deps.unlock --check-unused, hex.audit, format, credo --strict, dialyzer) and
 `mix test` — 328 tests, 0 failures with PostgreSQL integration enabled.
+
+## CLAUDE_REVIEW.md (whole v0.4.0..HEAD range)
+
+| # | Finding | Resolution |
+|---|---------|------------|
+| 1 | Stale "published core has no `PhoenixKitWeb.CSP`" test comment | Fixed: names the 3.10.0 boundary |
+| 2 | `style="…"` gap recorded without its consequence (VIBE #3) | Fixed in AGENTS.md: core's guide policy carries `style-src-attr 'unsafe-inline'`. The doc now says what breaks without it and where the fix would go. Code unchanged |
+| 3 | Dead `total_pages > 1` conditional in the page-marker offset | Fixed: removed |
+| 4 | CHANGELOG lock versions out of date, implied they ship | Fixed |
+
+Gate: `mix precommit` clean, `mix test` 328 tests, 0 failures.

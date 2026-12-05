@@ -195,7 +195,7 @@
                   <div
                     class="page-marker absolute right-0 font-medium text-base-content bg-base-100 px-1 rounded shadow-sm border border-base-300 -translate-y-1/2 origin-right transition-transform duration-75"
                     data-page={page}
-                    style={"top: #{if @preview.total_pages > 1, do: (page - 1) / (@preview.total_pages - 1) * 100, else: 0}%; font-size: 8px;"}
+                    style={"top: #{(page - 1) / (@preview.total_pages - 1) * 100}%; font-size: 8px;"}
                   >
                     {page}
                   </div>

@@ -38,8 +38,9 @@ defmodule PhoenixKitDb.CSPInlineTagsTest do
   end
 
   describe "PhoenixKitDb.Web.CSP.nonce/1" do
-    # The published core has no `PhoenixKitWeb.CSP`: no nonce, no attribute, no crash.
-    # A core that has it answers the nonce of the current page, and none outside one.
+    # Core below 3.10.0 (this module's floor is 3.5.0) has no `PhoenixKitWeb.CSP`: no nonce,
+    # no attribute, no crash. A core that has it answers the nonce of the current page, and
+    # none outside one.
     test "answers nil when no page nonce is set, on either core" do
       assert PhoenixKitDb.Web.CSP.nonce(:style) == nil
       assert PhoenixKitDb.Web.CSP.nonce(:script) == nil

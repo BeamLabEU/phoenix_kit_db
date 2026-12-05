@@ -484,16 +484,21 @@ The module works under a host policy that allows inline code by nonce only
 - An inline `<style>` / `<script>` carries the page's nonce:
   `<style nonce={PhoenixKitDb.Web.CSP.nonce(:style)}>` (the row-highlight keyframes of
   `show_live.html.heex` are the one such tag). `PhoenixKitDb.Web.CSP` feature-detects
-  core's `PhoenixKitWeb.CSP`, which is newer than this module's core floor: on an older
-  core it answers `nil` and no attribute is rendered. Never call `PhoenixKitWeb.CSP`
+  core's `PhoenixKitWeb.CSP`, which core 3.10.0 added (this module's floor is 3.5.0): on an
+  older core it answers `nil` and no attribute is rendered. Never call `PhoenixKitWeb.CSP`
   directly and never raise the core floor for it.
 - No inline event handlers (`onclick=`, `onerror=` …), in markup or in HTML the
   bundle builds: no nonce covers an attribute. Use a `phx-` binding, or a hook /
   listener in `priv/static/assets/phoenix_kit_db.js`.
 - A `<style>` / `<script>` the bundle creates is stamped before insertion:
   `window.PhoenixKitInternals && window.PhoenixKitInternals.adoptStyle && window.PhoenixKitInternals.adoptStyle(el)`.
-- `test/csp_inline_tags_test.exs` enforces all of it. Inline `style="…"` attributes
-  are not covered yet.
+- `test/csp_inline_tags_test.exs` enforces all of it. It does not scan inline
+  `style="…"` attributes: no nonce can cover one, and the Show page's fake scrollbar
+  sizes its track and places its page markers with them. Core's own pages set them too,
+  so core's guide has the host's policy carry `style-src-attr 'unsafe-inline'`; under a
+  policy without it the fake scrollbar is unusable and the pagination controls still
+  work. Moving those values into `PhoenixKitDbTableScroller` (CSSOM writes are not
+  checked) is the fix if that ever matters.
 
 ## Versioning & releases
 
