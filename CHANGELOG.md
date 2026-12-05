@@ -1,11 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 - 2026-12-05
 
 ### Changed
 
 - **Requires `phoenix_kit >= 3.5.0 and < 4.0.0`** — the floor is raised to the
-  ecosystem-wide minimum core; the ceiling stays open through every 3.x.
+  ecosystem-wide minimum core; the ceiling stays open through every 3.x. A host still
+  on core 2.x stays on 0.4.0.
 - The development lock is refreshed, including the security advisories:
   `db_connection 2.10.3` (EEF-CVE-2026-133555) and `mdex 0.15.1` / `mdex_native 0.3.6`.
   The lock does not ship with the package: a host on an older `db_connection` should
