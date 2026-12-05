@@ -4,9 +4,9 @@
 
 ### Changed
 
-- **Requires `phoenix_kit >= 3.5.0 and < 4.0.0`** — the floor is raised to the
-  ecosystem-wide minimum core; the ceiling stays open through every 3.x. A host still
-  on core 2.x stays on 0.4.0.
+- **Requires `phoenix_kit >= 3.10.0 and < 4.0.0`**: the first core with
+  `PhoenixKitWeb.CSP`, whose nonce the table page uses. The ceiling stays open through
+  every 3.x. A host on an older core stays on 0.4.0.
 - The development lock is refreshed, including the security advisories:
   `db_connection 2.10.3` (EEF-CVE-2026-133555) and `mdex 0.15.1` / `mdex_native 0.3.6`.
   The lock does not ship with the package: a host on an older `db_connection` should
@@ -14,12 +14,10 @@
 
 ### Fixed
 
-- The inline `<style>` of the table page now carries the page's CSP nonce through
-  `PhoenixKitDb.Web.CSP.nonce/1`, so the row-highlight animation also works under a
+- The inline `<style>` of the table page now carries the page's CSP nonce (core's
+  `PhoenixKitWeb.CSP.nonce/1`), so the row-highlight animation also works under a
   host policy that allows inline code by nonce only. `test/csp_inline_tags_test.exs`
-  lints the module for inline tags without a nonce and for inline event handlers. The
-  nonce comes from core's `PhoenixKitWeb.CSP` (core 3.10.0 and later); on an older core
-  the tag renders as before.
+  lints the module for inline tags without a nonce and for inline event handlers.
 
 ## 0.4.0 - 2026-10-27
 

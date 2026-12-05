@@ -20,3 +20,10 @@ deps.unlock --check-unused, hex.audit, format, credo --strict, dialyzer) and
 | 4 | CHANGELOG lock versions out of date, implied they ship | Fixed |
 
 Gate: `mix precommit` clean, `mix test` 328 tests, 0 failures.
+
+Later, before the 0.5.0 release: the core floor was raised to 3.10.0 at the
+maintainer's request. `PhoenixKitWeb.CSP` is then always present, so the
+unreleased `PhoenixKitDb.Web.CSP` feature-detection wrapper was removed and the
+template calls core directly. Its unit tests were replaced by two Show-page
+LiveView tests: the `<style>` carries the session's style nonce, and has no
+`nonce=` attribute without one.

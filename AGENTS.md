@@ -25,12 +25,13 @@ A dedicated `Postgrex.Notifications` connection (the `PhoenixKitDb.Listener`
 GenServer) parses notifications on the `phoenix_kit_db_changes` channel and
 rebroadcasts them via `PhoenixKitDb.PubSub`.
 
-- **Depends on:** `phoenix_kit` `>= 3.5.0 and < 4.0.0` (Hex); `phoenix_live_view` `~> 1.1`;
+- **Depends on:** `phoenix_kit` `>= 3.10.0 and < 4.0.0` (Hex); `phoenix_live_view` `~> 1.1`;
   `gettext` `~> 1.0` (the module's own backend);
   `postgrex` `~> 0.17` (`Postgrex.Notifications` for the Listener); test-only
-  `lazy_html`. No sibling `phoenix_kit_*` deps. The module toggles log through
-  core's `PhoenixKit.Activity.log/3`, so the floor is the core release that
-  added it.
+  `lazy_html`. No sibling `phoenix_kit_*` deps. The floor is the core release
+  that added `PhoenixKitWeb.CSP`, whose nonce the Show page's inline `<style>`
+  carries; the module toggle also logs through core's
+  `PhoenixKit.Activity.log/3` (older).
 - **What `db` access exposes:** every row of every table, read-only. Grant it
   as you would grant `psql` access; masking covers secret-NAMED columns only.
 - **Consumed by:** nothing yet. Core mirrors this module's `permission_metadata/0`
@@ -257,7 +258,7 @@ Repo-local aliases and details:
   functions do not acquire it.
 - **`handle_info/2` catch-all:** every LV and the Listener has a defensive
   catch-all that logs at `:debug` and returns `{:noreply, ...}`. Never silent.
-- **Core pin keeps the compound `>= 3.5.0 and < 4.0.0` form.**
+- **Core pin keeps the compound `>= 3.10.0 and < 4.0.0` form.**
   `test/core_pin_conformance_test.exs` fails on a three-segment form (which
   excludes the next core minor and breaks `mix deps.get` for every host) and on
   a committed `path:` dep.
@@ -482,11 +483,11 @@ The module works under a host policy that allows inline code by nonce only
 (`script-src 'self' 'nonce-…'`); core's guide is `guides/content-security-policy.md`.
 
 - An inline `<style>` / `<script>` carries the page's nonce:
-  `<style nonce={PhoenixKitDb.Web.CSP.nonce(:style)}>` (the row-highlight keyframes of
-  `show_live.html.heex` are the one such tag). `PhoenixKitDb.Web.CSP` feature-detects
-  core's `PhoenixKitWeb.CSP`, which core 3.10.0 added (this module's floor is 3.5.0): on an
-  older core it answers `nil` and no attribute is rendered. Never call `PhoenixKitWeb.CSP`
-  directly and never raise the core floor for it.
+  `<style nonce={PhoenixKitWeb.CSP.nonce(:style)}>` (the row-highlight keyframes of
+  `show_live.html.heex` are the one such tag). Core's `PhoenixKitWeb.CSP` (3.10.0, the
+  floor) answers the page's nonce, or `nil` when the host set none, and `nonce={nil}`
+  renders no attribute. `use PhoenixKitWeb, :live_view` carries its `on_mount`, so the
+  nonce survives the socket connecting.
 - No inline event handlers (`onclick=`, `onerror=` …), in markup or in HTML the
   bundle builds: no nonce covers an attribute. Use a `phx-` binding, or a hook /
   listener in `priv/static/assets/phoenix_kit_db.js`.

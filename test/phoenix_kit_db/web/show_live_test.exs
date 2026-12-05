@@ -29,6 +29,30 @@ defmodule PhoenixKitDb.Web.ShowLiveTest do
     end
   end
 
+  describe "Content-Security-Policy nonce" do
+    # Core's `PhoenixKitWeb.CSP` on_mount (carried by `use PhoenixKitWeb, :live_view`) restores
+    # the nonce from the session the host's live_session hands over.
+    test "the inline <style> carries the page's style nonce", %{conn: conn} do
+      conn =
+        Plug.Test.init_test_session(conn, %{
+          "phoenix_kit_test_scope" => fake_scope(),
+          "phoenix_kit_csp_nonces" => %{"script" => "s-nonce", "style" => "t-nonce"}
+        })
+
+      {:ok, view, html} = live(conn, "/admin/db/public/phoenix_kit_settings")
+
+      assert html =~ ~s(<style nonce="t-nonce">)
+      assert render(view) =~ ~s(<style nonce="t-nonce">)
+    end
+
+    test "without a nonce the <style> has no nonce attribute", %{conn: conn} do
+      {:ok, _view, html} = live(conn, "/admin/db/public/phoenix_kit_settings")
+
+      assert html =~ "@keyframes row-highlight"
+      refute html =~ "nonce="
+    end
+  end
+
   describe "mount with valid table" do
     test "renders columns and row count for phoenix_kit_settings", %{conn: conn} do
       {:ok, _view, html} = live(conn, "/admin/db/public/phoenix_kit_settings")

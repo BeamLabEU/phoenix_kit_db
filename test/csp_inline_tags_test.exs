@@ -2,7 +2,7 @@ defmodule PhoenixKitDb.CSPInlineTagsTest do
   @moduledoc """
   The pages of this module work under a host Content-Security-Policy that allows inline code
   by nonce only (`script-src 'self' 'nonce-…'`): every inline `<style>` / `<script>` carries
-  the page's nonce (`PhoenixKitDb.Web.CSP.nonce/1`), and there is no inline event handler at
+  the page's nonce (core's `PhoenixKitWeb.CSP.nonce/1`), and there is no inline event handler at
   all (no nonce can cover an attribute; a `phx-` binding or a hook in the module's bundle
   does that work).
 
@@ -28,37 +28,13 @@ defmodule PhoenixKitDb.CSPInlineTagsTest do
           do: "#{path}:#{number}"
 
     assert offenders == [],
-           "inline tags without a nonce (feature-detect `PhoenixKitWeb.CSP.nonce/1`, " <>
+           "inline tags without a nonce (`nonce={PhoenixKitWeb.CSP.nonce(:style)}`, " <>
              "see AGENTS.md, \"Content-Security-Policy\"):\n" <> Enum.join(offenders, "\n")
   end
 
   test "the scan sees the one tag there is, with its nonce" do
     assert [{opening, _line}] = tag_openings("lib/phoenix_kit_db/web/show_live.html.heex")
-    assert opening == "<style nonce={PhoenixKitDb.Web.CSP.nonce(:style)}>"
-  end
-
-  describe "PhoenixKitDb.Web.CSP.nonce/1" do
-    # Core below 3.10.0 (this module's floor is 3.5.0) has no `PhoenixKitWeb.CSP`: no nonce,
-    # no attribute, no crash. A core that has it answers the nonce of the current page, and
-    # none outside one.
-    test "answers nil when no page nonce is set, on either core" do
-      assert PhoenixKitDb.Web.CSP.nonce(:style) == nil
-      assert PhoenixKitDb.Web.CSP.nonce(:script) == nil
-    end
-
-    test "answers core's nonce for this page when core has nonce support" do
-      core = PhoenixKitWeb.CSP
-
-      if Code.ensure_loaded?(core) and function_exported?(core, :on_mount, 4) do
-        session = %{"phoenix_kit_csp_nonces" => %{"script" => "s-nonce", "style" => "t-nonce"}}
-        core.on_mount(:default, %{}, session, %Phoenix.LiveView.Socket{})
-
-        assert PhoenixKitDb.Web.CSP.nonce(:style) == "t-nonce"
-        assert PhoenixKitDb.Web.CSP.nonce(:script) == "s-nonce"
-      else
-        assert PhoenixKitDb.Web.CSP.nonce(:style) == nil
-      end
-    end
+    assert opening == "<style nonce={PhoenixKitWeb.CSP.nonce(:style)}>"
   end
 
   # `onclick="…"`, `onclick='…'`, `onclick={…}`, and the same with spaces around `=` for the
