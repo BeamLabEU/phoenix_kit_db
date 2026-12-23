@@ -175,7 +175,7 @@ Repo-local aliases and details:
 - **One formatter, and it is total.** Both pages print a value through
   `PhoenixKitDb.Cells.format/2`, which never raises: an unknown term renders as
   its `inspect/1` form. Structs are matched before the plain-map clause
-  (`Jason.encode!/1` raises on `%Postgrex.INET{}` and friends). Never format a
+  (`JSON.encode!/1` raises on `%Postgrex.INET{}` and friends). Never format a
   row value any other way in a template or a `handle_info/2`.
 - **A page loads its data in `handle_params/3` only.** `mount/3` and
   `handle_params/3` both run on the dead render and on the connected one;

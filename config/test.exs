@@ -27,6 +27,6 @@ config :phoenix_kit_db, PhoenixKitDb.Test.Endpoint,
   url: [host: "localhost"],
   render_errors: [formats: [html: PhoenixKitDb.Test.Layouts]]
 
-config :phoenix, :json_library, Jason
+config :phoenix, :json_library, JSON
 
 config :logger, level: :warning

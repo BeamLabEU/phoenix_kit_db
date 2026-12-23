@@ -21,6 +21,8 @@ defmodule PhoenixKitDb.Cells do
   in any other shape is not recognised.
   """
 
+  alias PhoenixKit.Utils.Json
+
   @placeholder "••••••"
 
   @secret_fragments ~w(
@@ -204,9 +206,11 @@ defmodule PhoenixKitDb.Cells do
   defp do_format(%Postgrex.Range{} = value, pretty), do: format_range(value, pretty)
   defp do_format(value, _pretty) when is_struct(value), do: safe_inspect(value)
 
-  defp do_format(value, pretty) when is_map(value) or is_list(value) do
-    Jason.encode!(json_term(value), pretty: pretty)
-  end
+  defp do_format(value, true) when is_map(value) or is_list(value),
+    do: value |> json_term() |> Json.encode_pretty!()
+
+  defp do_format(value, false) when is_map(value) or is_list(value),
+    do: value |> json_term() |> JSON.encode!()
 
   # Composite and row types arrive as tuples.
   defp do_format(value, pretty) when is_tuple(value) do
@@ -325,7 +329,7 @@ defmodule PhoenixKitDb.Cells do
   defp range_bound(bound, _pretty) when bound in [nil, :unbound], do: ""
   defp range_bound(bound, pretty), do: do_format(bound, pretty)
 
-  # Reduces a decoded JSON value, or a Postgres array, to something Jason can
+  # Reduces a decoded JSON value, or a Postgres array, to something JSON can
   # always encode: scalars it knows stay as they are and everything else
   # becomes its display text.
   defp json_term(value) when is_map(value) and not is_struct(value) do
