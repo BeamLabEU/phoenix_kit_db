@@ -77,16 +77,19 @@ defmodule PhoenixKitDb.MixProject do
 
   defp deps do
     [
-      # Floor 3.13.0, the core this module is built and tested against (the Show
+      # Floor 3.14.0, the core this module is built and tested against (the Show
       # page's inline <style> takes its CSP nonce from core's
       # `PhoenixKitWeb.CSP`, there since 3.10.0). Ceiling open through
       # every core 3.x (see test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.13.0 and < 4.0.0"),
+      pk_dep(:phoenix_kit, ">= 3.14.0 and < 4.0.0"),
       {:phoenix_live_view, "~> 1.1"},
       {:gettext, "~> 1.0"},
 
       # Postgrex.Notifications drives the live-update Listener.
       {:postgrex, "~> 0.17"},
+      # Core's `jason` is optional since 3.14, so without a line here it comes only
+      # through deeper deps and clashes with credo's dev/test-only one in `mix deps.get`.
+      {:jason, "~> 1.4", optional: true},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
