@@ -9,6 +9,7 @@ defmodule PhoenixKitDb.Web.IndexLive do
   use PhoenixKitWeb, :live_view
   use Gettext, backend: PhoenixKitDb.Gettext
 
+  alias PhoenixKit.Utils.Pagination
   alias PhoenixKitDb
   alias PhoenixKitDb.Listener
   alias PhoenixKitDb.Paths
@@ -36,7 +37,7 @@ defmodule PhoenixKitDb.Web.IndexLive do
 
   @impl true
   def handle_params(params, _uri, socket) do
-    page = parse_int(params["page"], 1)
+    page = Pagination.parse_page(params["page"])
     search = params["search"] || ""
 
     tables = PhoenixKitDb.list_tables(%{page: page, search: search})
@@ -98,18 +99,6 @@ defmodule PhoenixKitDb.Web.IndexLive do
       assign(socket, :refresh_scheduled, true)
     end
   end
-
-  defp parse_int(nil, default), do: default
-
-  defp parse_int(value, default) when is_binary(value) do
-    case Integer.parse(value) do
-      {int, ""} when int > 0 -> int
-      _ -> default
-    end
-  end
-
-  defp parse_int(value, _default) when is_integer(value) and value > 0, do: value
-  defp parse_int(_, default), do: default
 
   defp build_path(socket, overrides) do
     overrides = Map.new(overrides, fn {k, v} -> {to_string(k), v} end)
