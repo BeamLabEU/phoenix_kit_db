@@ -25,13 +25,14 @@ A dedicated `Postgrex.Notifications` connection (the `PhoenixKitDb.Listener`
 GenServer) parses notifications on the `phoenix_kit_db_changes` channel and
 rebroadcasts them via `PhoenixKitDb.PubSub`.
 
-- **Depends on:** `phoenix_kit` `>= 3.14.1 and < 4.0.0` (Hex); `phoenix_live_view` `~> 1.1`;
+- **Depends on:** `phoenix_kit` `>= 3.15.0 and < 4.0.0` (Hex); `phoenix_live_view` `~> 1.1`;
   `gettext` `~> 1.0` (the module's own backend);
   `postgrex` `~> 0.17` (`Postgrex.Notifications` for the Listener); test-only
   `lazy_html`. No sibling `phoenix_kit_*` deps. The floor is the core release
-  that added `PhoenixKitWeb.CSP`, whose nonce the Show page's inline `<style>`
-  carries; the module toggle also logs through core's
-  `PhoenixKit.Activity.log/3` (older).
+  that added `PhoenixKit.Utils.Date.for_viewer/3`, which writes the Activity
+  feed's timestamps; the Show page's inline `<style>` takes its nonce from
+  `PhoenixKitWeb.CSP` and the module toggle logs through
+  `PhoenixKit.Activity.log/3` (both older).
 - **What `db` access exposes:** every row of every table, read-only. Grant it
   as you would grant `psql` access; masking covers secret-NAMED columns only.
 - **Consumed by:** nothing yet. Core mirrors this module's `permission_metadata/0`
@@ -177,6 +178,10 @@ Repo-local aliases and details:
   its `inspect/1` form. Structs are matched before the plain-map clause
   (`JSON.encode!/1` raises on `%Postgrex.INET{}` and friends). Never format a
   row value any other way in a template or a `handle_info/2`.
+- **A timestamp the module itself records** (an Activity entry's) is shown with
+  core's `PhoenixKit.Utils.Date.for_viewer/3`: the viewer's time zone, the
+  site's formats. A timestamp that is a row VALUE is data and goes through
+  `Cells.format/2` unchanged; never shift it to the viewer's zone.
 - **A page loads its data in `handle_params/3` only.** `mount/3` and
   `handle_params/3` both run on the dead render and on the connected one;
   loading in both doubles every query. The LiveView tests count the queries.
@@ -258,7 +263,7 @@ Repo-local aliases and details:
   functions do not acquire it.
 - **`handle_info/2` catch-all:** every LV and the Listener has a defensive
   catch-all that logs at `:debug` and returns `{:noreply, ...}`. Never silent.
-- **Core pin keeps the compound `>= 3.14.1 and < 4.0.0` form.**
+- **Core pin keeps the compound `>= 3.15.0 and < 4.0.0` form.**
   `test/core_pin_conformance_test.exs` fails on a three-segment form (which
   excludes the next core minor and breaks `mix deps.get` for every host) and on
   a committed `path:` dep.

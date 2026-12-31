@@ -50,7 +50,7 @@ defmodule PhoenixKitDb.Web.ShowLive do
   @impl true
   def handle_params(params, _uri, socket) do
     %{schema: schema, table: table} = socket.assigns
-    page = parse_page(params["page"])
+    page = Pagination.parse_page(params["page"])
     per_page = parse_per_page(params["per_page"])
 
     preview = PhoenixKitDb.table_preview(schema, table, %{page: page, per_page: per_page})
@@ -105,7 +105,7 @@ defmodule PhoenixKitDb.Web.ShowLive do
 
   @impl true
   def handle_event("change_page", %{"page" => page}, socket) do
-    page = parse_page(page)
+    page = Pagination.parse_page(page)
     {:noreply, push_patch(socket, to: build_path(socket, %{page: page}))}
   end
 
@@ -215,8 +215,6 @@ defmodule PhoenixKitDb.Web.ShowLive do
 
     Enum.map(0..last, fn index -> 1 + round(index * (total_pages - 1) / last) end)
   end
-
-  defp parse_page(value), do: Pagination.parse_page(value)
 
   defp parse_per_page(nil), do: @default_per_page
   defp parse_per_page(value) when is_integer(value) and value in @allowed_per_page, do: value

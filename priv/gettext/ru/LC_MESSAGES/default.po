@@ -19,7 +19,7 @@ msgstr[0] "%{count} событие пропущено: изменения пос
 msgstr[1] "%{count} события пропущено: изменения поступали быстрее, чем страница успевает их показывать."
 msgstr[2] "%{count} событий пропущено: изменения поступали быстрее, чем страница успевает их показывать."
 
-#: lib/phoenix_kit_db/web/show_live.ex:315
+#: lib/phoenix_kit_db/web/show_live.ex:313
 #, elixir-autogen, elixir-format
 msgid "%{count} row added"
 msgid_plural "%{count} rows added"
@@ -27,7 +27,7 @@ msgstr[0] "%{count} строка добавлена"
 msgstr[1] "%{count} строки добавлено"
 msgstr[2] "%{count} строк добавлено"
 
-#: lib/phoenix_kit_db/web/show_live.ex:321
+#: lib/phoenix_kit_db/web/show_live.ex:319
 #, elixir-autogen, elixir-format
 msgid "%{count} row removed"
 msgid_plural "%{count} rows removed"
@@ -35,7 +35,7 @@ msgstr[0] "%{count} строка удалена"
 msgstr[1] "%{count} строки удалено"
 msgstr[2] "%{count} строк удалено"
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:111
+#: lib/phoenix_kit_db/web/index_live.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "%{count} table is not listed: its schema or table name has characters outside letters, digits and underscore, which this page cannot open."
 msgid_plural "%{count} tables are not listed: their schema or table names have characters outside letters, digits and underscore, which this page cannot open."
@@ -43,7 +43,7 @@ msgstr[0] "%{count} таблица не показана: в имени её с�
 msgstr[1] "%{count} таблицы не показаны: в именах их схем или таблиц есть символы, кроме букв, цифр и подчёркивания, и эта страница не может их открыть."
 msgstr[2] "%{count} таблиц не показано: в именах их схем или таблиц есть символы, кроме букв, цифр и подчёркивания, и эта страница не может их открыть."
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:191
+#: lib/phoenix_kit_db/web/activity_live.html.heex:193
 #, elixir-autogen, elixir-format
 msgid "(table may not have an 'id' column)"
 msgstr "(возможно, в таблице нет столбца 'id')"
@@ -93,7 +93,7 @@ msgstr "Очистить"
 msgid "DB"
 msgstr "БД"
 
-#: lib/phoenix_kit_db/web/show_live.ex:325
+#: lib/phoenix_kit_db/web/show_live.ex:323
 #, elixir-autogen, elixir-format
 msgid "Data updated"
 msgstr "Данные обновлены"
@@ -174,7 +174,7 @@ msgstr "Операция"
 msgid "Overview"
 msgstr "Обзор"
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:120
+#: lib/phoenix_kit_db/web/index_live.html.heex:121
 #: lib/phoenix_kit_db/web/show_live.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Page %{page} of %{total}"
@@ -195,12 +195,12 @@ msgstr "Предыдущая страница"
 msgid "Resume"
 msgstr "Продолжить"
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:189
+#: lib/phoenix_kit_db/web/activity_live.html.heex:191
 #, elixir-autogen, elixir-format
 msgid "Row data not available"
 msgstr "Данные строки недоступны"
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:185
+#: lib/phoenix_kit_db/web/activity_live.html.heex:187
 #, elixir-autogen, elixir-format
 msgid "Row deleted (data not available)"
 msgstr "Строка удалена (данные недоступны)"
@@ -271,7 +271,7 @@ msgstr[0] "около %{count} строки всего (оценка)"
 msgstr[1] "около %{count} строк всего (оценка)"
 msgstr[2] "около %{count} строк всего (оценка)"
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:151
+#: lib/phoenix_kit_db/web/activity_live.html.heex:153
 #, elixir-autogen, elixir-format
 msgid "changed"
 msgstr "изменено"
@@ -289,12 +289,12 @@ msgstr[2] "событий"
 msgid "id:"
 msgstr "id:"
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:148
+#: lib/phoenix_kit_db/web/activity_live.html.heex:150
 #, elixir-autogen, elixir-format
 msgid "new"
 msgstr "новое"
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:158
+#: lib/phoenix_kit_db/web/activity_live.html.heex:160
 #: lib/phoenix_kit_db/web/show_live.html.heex:154
 #, elixir-autogen, elixir-format
 msgid "null"
@@ -321,7 +321,7 @@ msgstr[0] "строка всего"
 msgstr[1] "строки всего"
 msgstr[2] "строк всего"
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:123
+#: lib/phoenix_kit_db/web/index_live.html.heex:124
 #, elixir-autogen, elixir-format
 msgid "table"
 msgid_plural "tables"

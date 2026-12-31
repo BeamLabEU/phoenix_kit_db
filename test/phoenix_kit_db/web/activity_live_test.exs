@@ -107,6 +107,20 @@ defmodule PhoenixKitDb.Web.ActivityLiveTest do
     end
   end
 
+  describe "entry timestamps" do
+    test "are written in the viewer's time zone, with seconds", %{conn: conn} do
+      conn = put_test_scope(conn, fake_scope(timezone: "Asia/Tokyo"))
+      {:ok, view, _html} = live(conn, "/admin/db/activity")
+      notify(view, "pk_db_none", "DELETE", "1")
+      html = flush(view)
+
+      # Tokyo is UTC+9 all year.
+      assert [%{timestamp: at}] = assigns(view).activity_log
+      local = at |> DateTime.add(9, :hour) |> Calendar.strftime("%Y-%m-%d %H:%M:%S")
+      assert local in texts(html, "#activity-log span.font-mono")
+    end
+  end
+
   describe "table filter options" do
     test "every table is offered, not just the first hundred", %{conn: conn} do
       PhoenixKitDb.DataCase.create_filler_tables!()

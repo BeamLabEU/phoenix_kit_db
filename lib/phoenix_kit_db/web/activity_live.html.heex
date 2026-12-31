@@ -131,7 +131,9 @@
                   </span>
                 <% end %>
                 <span class="text-xs text-base-content/50 ml-auto font-mono">
-                  {PhoenixKit.Utils.Date.for_viewer(entry.timestamp, assigns[:phoenix_kit_current_scope], seconds: true)}
+                  {UtilsDate.for_viewer(entry.timestamp, assigns[:phoenix_kit_current_scope],
+                    seconds: true
+                  )}
                 </span>
               </div>
 

@@ -18,28 +18,28 @@ msgid_plural "%{count} events skipped: changes arrived faster than this page can
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_db/web/show_live.ex:315
+#: lib/phoenix_kit_db/web/show_live.ex:313
 #, elixir-autogen, elixir-format
 msgid "%{count} row added"
 msgid_plural "%{count} rows added"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_db/web/show_live.ex:321
+#: lib/phoenix_kit_db/web/show_live.ex:319
 #, elixir-autogen, elixir-format
 msgid "%{count} row removed"
 msgid_plural "%{count} rows removed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:111
+#: lib/phoenix_kit_db/web/index_live.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "%{count} table is not listed: its schema or table name has characters outside letters, digits and underscore, which this page cannot open."
 msgid_plural "%{count} tables are not listed: their schema or table names have characters outside letters, digits and underscore, which this page cannot open."
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:191
+#: lib/phoenix_kit_db/web/activity_live.html.heex:193
 #, elixir-autogen, elixir-format
 msgid "(table may not have an 'id' column)"
 msgstr ""
@@ -89,7 +89,7 @@ msgstr ""
 msgid "DB"
 msgstr ""
 
-#: lib/phoenix_kit_db/web/show_live.ex:325
+#: lib/phoenix_kit_db/web/show_live.ex:323
 #, elixir-autogen, elixir-format
 msgid "Data updated"
 msgstr ""
@@ -170,7 +170,7 @@ msgstr ""
 msgid "Overview"
 msgstr ""
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:120
+#: lib/phoenix_kit_db/web/index_live.html.heex:121
 #: lib/phoenix_kit_db/web/show_live.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Page %{page} of %{total}"
@@ -191,12 +191,12 @@ msgstr ""
 msgid "Resume"
 msgstr ""
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:189
+#: lib/phoenix_kit_db/web/activity_live.html.heex:191
 #, elixir-autogen, elixir-format
 msgid "Row data not available"
 msgstr ""
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:185
+#: lib/phoenix_kit_db/web/activity_live.html.heex:187
 #, elixir-autogen, elixir-format
 msgid "Row deleted (data not available)"
 msgstr ""
@@ -266,7 +266,7 @@ msgid_plural "about %{count} rows total (estimate)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:151
+#: lib/phoenix_kit_db/web/activity_live.html.heex:153
 #, elixir-autogen, elixir-format
 msgid "changed"
 msgstr ""
@@ -283,12 +283,12 @@ msgstr[1] ""
 msgid "id:"
 msgstr ""
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:148
+#: lib/phoenix_kit_db/web/activity_live.html.heex:150
 #, elixir-autogen, elixir-format
 msgid "new"
 msgstr ""
 
-#: lib/phoenix_kit_db/web/activity_live.html.heex:158
+#: lib/phoenix_kit_db/web/activity_live.html.heex:160
 #: lib/phoenix_kit_db/web/show_live.html.heex:154
 #, elixir-autogen, elixir-format
 msgid "null"
@@ -313,7 +313,7 @@ msgid_plural "rows total"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:123
+#: lib/phoenix_kit_db/web/index_live.html.heex:124
 #, elixir-autogen, elixir-format
 msgid "table"
 msgid_plural "tables"

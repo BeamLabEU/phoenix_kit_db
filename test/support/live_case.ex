@@ -73,6 +73,7 @@ defmodule PhoenixKitDb.LiveCase do
     * `:permissions` — list of module-key strings; `["db"]` grants
       access to the DB module pages
     * `:authenticated?` — defaults to `true`
+    * `:timezone` — the user's `user_timezone`; defaults to `nil` (the site's)
 
   ## Example
 
@@ -86,7 +87,7 @@ defmodule PhoenixKitDb.LiveCase do
     permissions = Keyword.get(opts, :permissions, ["db"])
     authenticated? = Keyword.get(opts, :authenticated?, true)
 
-    user = %{uuid: user_uuid, email: email}
+    user = %{uuid: user_uuid, email: email, user_timezone: Keyword.get(opts, :timezone)}
 
     %PhoenixKit.Users.Auth.Scope{
       user: user,

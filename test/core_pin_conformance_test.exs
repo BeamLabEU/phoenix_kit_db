@@ -5,21 +5,20 @@ defmodule PhoenixKitDb.CorePinConformanceTest do
   Guards the `:phoenix_kit` requirement against being re-narrowed to a single
   core MINOR, and against a local path override reaching a commit.
 
-  The trap is the three-segment form: `~> 3.14.1` expands to
-  `>= 3.14.1 and < 3.15.0`, so no 3.15 or later core satisfies it. The breakage
+  The trap is the three-segment form: `~> 3.15.0` expands to
+  `>= 3.15.0 and < 3.16.0`, so no 3.16 or later core satisfies it. The breakage
   lands on CONSUMERS, never here — a host depending on both this module and a
   newer core minor gets an unsolvable dependency set and `mix deps.get` fails
   outright, with no degraded mode. Nothing else in this repo's own test run
   would notice, which is why the check is a test rather than a convention.
 
-  The requirement is `>= 3.14.1 and < 4.0.0`: floor 3.14.1 (the core this
-  module is built and tested against; `PhoenixKitWeb.CSP`, which the Show page
-  calls directly, is there since 3.10.0), ceiling open through
-  every core 3.x. Keep the compound form:
+  The requirement is `>= 3.15.0 and < 4.0.0`: floor 3.15.0 (the first core
+  with `PhoenixKit.Utils.Date.for_viewer/3`, which the Activity page calls
+  directly), ceiling open through every core 3.x. Keep the compound form:
   patch-precise at the bottom, open through every later 3.x minor at the top.
   """
 
-  @must_admit ["3.14.1", "3.14.2", "3.15.0", "3.99.9"]
+  @must_admit ["3.15.0", "3.15.1", "3.16.0", "3.99.9"]
   @must_reject [
     "1.7.236",
     "2.0.0",
@@ -33,10 +32,12 @@ defmodule PhoenixKitDb.CorePinConformanceTest do
     "3.13.0",
     "3.13.9",
     "3.14.0",
+    "3.14.1",
+    "3.14.9",
     "4.0.0"
   ]
 
-  test "the :phoenix_kit requirement admits every core >= 3.14.1 minor and nothing else" do
+  test "the :phoenix_kit requirement admits every core >= 3.15.0 minor and nothing else" do
     requirement = core_requirement()
 
     assert match?({:ok, _parsed}, Version.parse_requirement(requirement)),
@@ -46,7 +47,7 @@ defmodule PhoenixKitDb.CorePinConformanceTest do
       assert Version.match?(version, requirement),
              "`:phoenix_kit` requirement #{inspect(requirement)} rejects core #{version}. " <>
                "A pin that excludes a core minor breaks `mix deps.get` for every host " <>
-               "running this module alongside that core. Keep the floor patch-precise and the ceiling open (`>= 3.14.1 and < 4.0.0`)."
+               "running this module alongside that core. Keep the floor patch-precise and the ceiling open (`>= 3.15.0 and < 4.0.0`)."
     end
 
     for version <- @must_reject do

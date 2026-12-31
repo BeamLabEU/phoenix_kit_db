@@ -77,11 +77,10 @@ defmodule PhoenixKitDb.MixProject do
 
   defp deps do
     [
-      # Floor 3.14.1, the core this module is built and tested against (the Show
-      # page's inline <style> takes its CSP nonce from core's
-      # `PhoenixKitWeb.CSP`, there since 3.10.0). Ceiling open through
+      # Floor 3.15.0: the Activity feed writes its timestamps with core's
+      # `PhoenixKit.Utils.Date.for_viewer/3`, new in that release. Ceiling open through
       # every core 3.x (see test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.14.1 and < 4.0.0"),
+      pk_dep(:phoenix_kit, ">= 3.15.0 and < 4.0.0"),
       {:phoenix_live_view, "~> 1.1"},
       {:gettext, "~> 1.0"},
 

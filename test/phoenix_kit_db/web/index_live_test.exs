@@ -84,6 +84,56 @@ defmodule PhoenixKitDb.Web.IndexLiveTest do
     end
   end
 
+  describe "pager" do
+    test "the pager's buttons page through the list and keep the search", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/db?search=phoenix_kit")
+      %{total_pages: last, entries: first_entries} = assigns(view).tables
+      assert last > 2
+
+      # Both ends are one press away, whatever the page.
+      view |> element(~s|button[phx-value-page="#{last}"]|, "#{last}") |> render_click()
+      assert_patch(view, "/admin/db?page=#{last}&search=phoenix_kit")
+      assert assigns(view).tables.page == last
+      assert assigns(view).tables.entries != first_entries
+
+      view |> element(~s|button[phx-value-page="1"]|, "1") |> render_click()
+      assert_patch(view, "/admin/db?search=phoenix_kit")
+      assert assigns(view).tables.entries == first_entries
+    end
+
+    test "one page of results has no pager", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/db?search=phoenix_kit_settings")
+      refute has_element?(view, ~s|button[phx-click="change_page"]|)
+    end
+
+    test "a page that is not a positive number is page 1, one past the end the last",
+         %{conn: conn} do
+      for junk <- ["abc", "0", "-3", ""] do
+        {:ok, view, _html} = live(conn, "/admin/db?page=#{junk}")
+        assert assigns(view).tables.page == 1
+      end
+
+      {:ok, view, _html} = live(conn, "/admin/db?page=99999")
+      assert %{page: last, total_pages: last} = assigns(view).tables
+    end
+  end
+
+  describe "table list on a narrow screen" do
+    test "the name truncates with its full text in the title; only the sizes may drop",
+         %{conn: conn} do
+      {:ok, view, html} = live(conn, "/admin/db?search=phoenix_kit_settings")
+
+      assert has_element?(view, "#db-tables-fit[phx-hook=TableFit]")
+      assert texts(html, "#db-tables-fit th[data-col-lead]") == ["Table"]
+      assert texts(html, "#db-tables-fit th[data-col-priority]") == ["Rows", "Size"]
+
+      assert has_element?(
+               view,
+               ~s|td[data-col-lead] a.truncate[title="public.phoenix_kit_settings"]|
+             )
+    end
+  end
+
   describe "the page loads its data once per render pass" do
     test "one table listing for the dead render and one for the connected one", %{conn: conn} do
       {{:ok, view, _html}, statements} =
