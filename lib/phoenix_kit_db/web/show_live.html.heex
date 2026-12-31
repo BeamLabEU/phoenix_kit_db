@@ -137,11 +137,8 @@
               <tbody>
                 <%= if Enum.empty?(@preview.rows) do %>
                   <tr>
-                    <td
-                      colspan={length(@preview.columns)}
-                      class="text-center !py-8 text-base-content/70"
-                    >
-                      {gettext("No rows found.")}
+                    <td colspan={length(@preview.columns)}>
+                      <.empty_state icon="hero-table-cells" title={gettext("No rows found.")} />
                     </td>
                   </tr>
                 <% else %>
