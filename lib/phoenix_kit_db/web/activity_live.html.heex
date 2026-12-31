@@ -131,7 +131,7 @@
                   </span>
                 <% end %>
                 <span class="text-xs text-base-content/50 ml-auto font-mono">
-                  {Calendar.strftime(entry.timestamp, "%Y-%m-%d %H:%M:%S")}
+                  {PhoenixKit.Utils.Date.for_viewer(entry.timestamp, assigns[:phoenix_kit_current_scope], seconds: true)}
                 </span>
               </div>
 

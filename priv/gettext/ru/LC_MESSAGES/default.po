@@ -19,7 +19,7 @@ msgstr[0] "%{count} событие пропущено: изменения пос
 msgstr[1] "%{count} события пропущено: изменения поступали быстрее, чем страница успевает их показывать."
 msgstr[2] "%{count} событий пропущено: изменения поступали быстрее, чем страница успевает их показывать."
 
-#: lib/phoenix_kit_db/web/show_live.ex:311
+#: lib/phoenix_kit_db/web/show_live.ex:315
 #, elixir-autogen, elixir-format
 msgid "%{count} row added"
 msgid_plural "%{count} rows added"
@@ -27,7 +27,7 @@ msgstr[0] "%{count} строка добавлена"
 msgstr[1] "%{count} строки добавлено"
 msgstr[2] "%{count} строк добавлено"
 
-#: lib/phoenix_kit_db/web/show_live.ex:317
+#: lib/phoenix_kit_db/web/show_live.ex:321
 #, elixir-autogen, elixir-format
 msgid "%{count} row removed"
 msgid_plural "%{count} rows removed"
@@ -35,7 +35,7 @@ msgstr[0] "%{count} строка удалена"
 msgstr[1] "%{count} строки удалено"
 msgstr[2] "%{count} строк удалено"
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:113
+#: lib/phoenix_kit_db/web/index_live.html.heex:111
 #, elixir-autogen, elixir-format
 msgid "%{count} table is not listed: its schema or table name has characters outside letters, digits and underscore, which this page cannot open."
 msgid_plural "%{count} tables are not listed: their schema or table names have characters outside letters, digits and underscore, which this page cannot open."
@@ -53,8 +53,8 @@ msgstr "(возможно, в таблице нет столбца 'id')"
 msgid "A table is watched from the first time its page is opened."
 msgstr "Таблица отслеживается с момента первого открытия её страницы."
 
-#: lib/phoenix_kit_db.ex:217
-#: lib/phoenix_kit_db/web/activity_live.ex:58
+#: lib/phoenix_kit_db.ex:223
+#: lib/phoenix_kit_db/web/activity_live.ex:51
 #, elixir-autogen, elixir-format
 msgid "Activity"
 msgstr "Активность"
@@ -84,16 +84,16 @@ msgstr "Таблицы приложения"
 msgid "Clear"
 msgstr "Очистить"
 
-#: lib/phoenix_kit_db.ex:215
-#: lib/phoenix_kit_db/web/activity_live.ex:55
-#: lib/phoenix_kit_db/web/index_live.ex:31
+#: lib/phoenix_kit_db.ex:221
+#: lib/phoenix_kit_db/web/activity_live.ex:48
+#: lib/phoenix_kit_db/web/index_live.ex:32
 #: lib/phoenix_kit_db/web/index_live.html.heex:4
-#: lib/phoenix_kit_db/web/show_live.ex:35
+#: lib/phoenix_kit_db/web/show_live.ex:36
 #, elixir-autogen, elixir-format
 msgid "DB"
 msgstr "БД"
 
-#: lib/phoenix_kit_db/web/show_live.ex:321
+#: lib/phoenix_kit_db/web/show_live.ex:325
 #, elixir-autogen, elixir-format
 msgid "Data updated"
 msgstr "Данные обновлены"
@@ -149,22 +149,17 @@ msgstr "Активность базы данных в реальном врем�
 msgid "Live updates are not available for this table right now. The rows below are current as of this page load; reload to try again."
 msgstr "Обновления в реальном времени для этой таблицы сейчас недоступны. Строки ниже актуальны на момент загрузки страницы; перезагрузите её, чтобы попробовать снова."
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:145
-#, elixir-autogen, elixir-format
-msgid "Next"
-msgstr "Далее"
-
 #: lib/phoenix_kit_db/web/show_live.html.heex:99
 #, elixir-autogen, elixir-format
 msgid "Next page"
 msgstr "Следующая страница"
 
-#: lib/phoenix_kit_db/web/show_live.html.heex:144
+#: lib/phoenix_kit_db/web/show_live.html.heex:141
 #, elixir-autogen, elixir-format
 msgid "No rows found."
 msgstr "Строки не найдены."
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:73
+#: lib/phoenix_kit_db/web/index_live.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "No tables found."
 msgstr "Таблицы не найдены."
@@ -174,12 +169,12 @@ msgstr "Таблицы не найдены."
 msgid "Operation"
 msgstr "Операция"
 
-#: lib/phoenix_kit_db.ex:216
+#: lib/phoenix_kit_db.ex:222
 #, elixir-autogen, elixir-format
 msgid "Overview"
 msgstr "Обзор"
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:122
+#: lib/phoenix_kit_db/web/index_live.html.heex:120
 #: lib/phoenix_kit_db/web/show_live.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Page %{page} of %{total}"
@@ -189,11 +184,6 @@ msgstr "Страница %{page} из %{total}"
 #, elixir-autogen, elixir-format
 msgid "Pause"
 msgstr "Пауза"
-
-#: lib/phoenix_kit_db/web/index_live.html.heex:137
-#, elixir-autogen, elixir-format
-msgid "Prev"
-msgstr "Назад"
 
 #: lib/phoenix_kit_db/web/show_live.html.heex:84
 #, elixir-autogen, elixir-format
@@ -216,7 +206,7 @@ msgid "Row deleted (data not available)"
 msgstr "Строка удалена (данные недоступны)"
 
 #: lib/phoenix_kit_db/web/index_live.html.heex:28
-#: lib/phoenix_kit_db/web/index_live.html.heex:64
+#: lib/phoenix_kit_db/web/index_live.html.heex:63
 #, elixir-autogen, elixir-format
 msgid "Rows"
 msgstr "Строки"
@@ -236,7 +226,7 @@ msgstr "Показывать"
 msgid "Showing changes to tables that have been opened in the DB explorer"
 msgstr "Показываются изменения в таблицах, которые открывались в обозревателе БД"
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:65
+#: lib/phoenix_kit_db/web/index_live.html.heex:64
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr "Размер"
@@ -246,14 +236,14 @@ msgstr "Размер"
 msgid "Summed live tuples"
 msgstr "Сумма живых кортежей"
 
-#: lib/phoenix_kit_db.ex:218
+#: lib/phoenix_kit_db.ex:224
 #: lib/phoenix_kit_db/web/activity_live.html.heex:46
-#: lib/phoenix_kit_db/web/index_live.html.heex:63
+#: lib/phoenix_kit_db/web/index_live.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Table"
 msgstr "Таблица"
 
-#: lib/phoenix_kit_db/web/show_live.ex:65
+#: lib/phoenix_kit_db/web/show_live.ex:186
 #, elixir-autogen, elixir-format
 msgid "Table %{schema}.%{table} not found"
 msgstr "Таблица %{schema}.%{table} не найдена"
@@ -305,7 +295,7 @@ msgid "new"
 msgstr "новое"
 
 #: lib/phoenix_kit_db/web/activity_live.html.heex:158
-#: lib/phoenix_kit_db/web/show_live.html.heex:157
+#: lib/phoenix_kit_db/web/show_live.html.heex:154
 #, elixir-autogen, elixir-format
 msgid "null"
 msgstr "null"
@@ -331,7 +321,7 @@ msgstr[0] "строка всего"
 msgstr[1] "строки всего"
 msgstr[2] "строк всего"
 
-#: lib/phoenix_kit_db/web/index_live.html.heex:125
+#: lib/phoenix_kit_db/web/index_live.html.heex:123
 #, elixir-autogen, elixir-format
 msgid "table"
 msgid_plural "tables"

@@ -8,6 +8,7 @@ defmodule PhoenixKitDb.Web.ShowLive do
   use PhoenixKitWeb, :live_view
   use Gettext, backend: PhoenixKitDb.Gettext
 
+  alias PhoenixKit.Utils.Pagination
   alias PhoenixKitDb
   alias PhoenixKitDb.Cells
   alias PhoenixKitDb.Listener
@@ -215,17 +216,7 @@ defmodule PhoenixKitDb.Web.ShowLive do
     Enum.map(0..last, fn index -> 1 + round(index * (total_pages - 1) / last) end)
   end
 
-  defp parse_page(nil), do: 1
-  defp parse_page(value) when is_integer(value) and value > 0, do: value
-
-  defp parse_page(value) when is_binary(value) do
-    case Integer.parse(value) do
-      {int, ""} when int > 0 -> int
-      _ -> 1
-    end
-  end
-
-  defp parse_page(_), do: 1
+  defp parse_page(value), do: Pagination.parse_page(value)
 
   defp parse_per_page(nil), do: @default_per_page
   defp parse_per_page(value) when is_integer(value) and value in @allowed_per_page, do: value
