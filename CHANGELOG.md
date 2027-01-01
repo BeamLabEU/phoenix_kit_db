@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 - 2027-01-01
+
+### Changed
+
+- **Requires `phoenix_kit >= 3.15.0 and < 4.0.0`** (was `>= 3.10.0`). Update core together with this release (`mix deps.update phoenix_kit`); a host on an older core stays on the previous version.
+- JSON goes through Elixir's built-in `JSON` instead of Jason.
+- The table list, its pager and the empty states are core's components (#9). The pager always offers the first and last page, and a long table name is cut with the full name in its tooltip.
+- **Activity times are shown in the viewer's time zone and the site's format** (#9).
+
 ## 0.5.0 - 2026-12-05
 
 ### Changed
